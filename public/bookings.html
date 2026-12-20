@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Брони рейса · Кабинет сотрудника</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/bookings.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand"><span class="mark" aria-hidden="true">✈</span>Кабинет сотрудника авиакомпании</div>
+  </header>
+  <main class="wrap">
+    <a class="back-link" href="/">← Расписание рейсов</a>
+    <h1 id="title">Брони рейса</h1>
+    <p id="details" class="booking-meta"></p>
+    <div class="layout">
+      <section aria-labelledby="passengers">
+        <h2 id="passengers">Пассажиры</h2>
+        <p id="seats" role="status"></p>
+        <p id="list-status" role="status">Загружаем список…</p>
+        <ul class="booking-list" id="bookings"></ul>
+      </section>
+      <section aria-labelledby="new-booking">
+        <h2 id="new-booking">Новая бронь</h2>
+        <p id="availability" role="status"></p>
+        <form id="form">
+          <label>ФИО пассажира
+            <input name="passengerName" required maxlength="200" disabled>
+          </label>
+          <label id="target-label" hidden>Рейс пассажира
+            <select name="targetFlightId"></select>
+          </label>
+          <button type="submit" disabled>Добавить бронь</button>
+          <button type="button" id="cancel-booking" hidden>Отменить изменения</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

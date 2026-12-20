@@ -1,0 +1,98 @@
+@font-face {
+  font-family: "Fira Sans";
+  src: url("./fonts/FiraSans-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --ink: #172f44;
+  --accent: #205b83;
+  --line: #d7e1e9;
+  color: var(--ink);
+  background: #f3f6f7;
+  font-family: "Fira Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1240px, 92%); margin-inline: auto; }
+.masthead { padding: 14px 0; background: #16384c; color: white; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { display: grid; place-items: center; width: 35px; height: 35px; background: #cde7e2; color: #173a4b; font-size: 21px; border-radius: 9px; }
+main { padding-block: 36px 64px; }
+h1 { overflow-wrap: anywhere; margin: 0 0 24px; font-size: clamp(36px, 5vw, 52px); letter-spacing: -.03em; }
+h2 { margin: 0 0 24px; font-size: 23px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, 340px); gap: 20px; align-items: start; }
+section { min-width: 0; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+
+form, label { display: grid; gap: 8px; }
+form { gap: 18px; }
+label { min-width: 0; font-size: .94rem; }
+input, select, button { width: 100%; padding: 11px 12px; font: inherit; border-radius: 6px; }
+input, select { min-width: 0; border: 1px solid #879cab; background: white; color: var(--ink); }
+button { border: 0; background: var(--accent); color: white; cursor: pointer; }
+button:hover:enabled { background: #17486f; }
+button:disabled { opacity: .58; cursor: default; }
+:focus-visible { outline: 3px solid #3676ac; outline-offset: 3px; }
+
+p { margin: 0; line-height: 1.5; color: #486276; }
+#list-status:not(:empty) { text-align: center; padding: 32px 12px 20px; }
+#form-status:not(:empty) { background: #edf5f2; color: #205748; border-radius: 6px; padding: 10px 12px; }
+#form-status.error:not(:empty), #availability:not(:empty) { background: #fff1ed; color: #853b2a; padding: 10px 12px; border-radius: 6px; }
+p:empty { display: none; }
+.error { color: #853b2a; }
+#form-status a { color: var(--accent); }
+
+/* Расписание рейсов */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 13px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #f0f5f6; color: #486276; font-size: .86rem; }
+td { font-size: .95rem; overflow-wrap: anywhere; }
+td:first-child { font-variant-numeric: tabular-nums; min-width: 8em; }
+td:nth-child(4) { color: #51677a; font: .78rem/1.5 monospace; max-width: 13em; }
+.flight-actions button {
+  width: auto;
+  margin: 0 0 4px;
+  padding: 5px 8px;
+  background: #e8eff4;
+  color: var(--ink);
+  font-size: .86rem;
+}
+.flight-actions button:hover:enabled, #cancel-edit:hover:enabled { background: #d7e5ef; }
+.flight-actions [data-action="delete"] { background: #fbefeb; color: #803829; }
+.flight-actions [data-action="delete"]:hover:enabled { background: #f3dad3; }
+#cancel-edit { background: #e8eff4; color: var(--ink); }
+.flight-actions button + button { margin-left: 3px; }
+.bookings-link { display: inline-block; margin: 0 6px 6px 0; color: var(--accent); font-weight: bold; }
+
+/* Пассажиры и форма бронирования */
+.back-link { color: var(--accent); display: inline-block; margin-bottom: 16px; }
+.booking-meta { color: #486276; margin: -12px 0 24px; }
+.booking-list { list-style: none; padding: 0; margin: 0; }
+.booking-list li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); }
+.booking-list li > div { min-width: 0; overflow-wrap: anywhere; }
+.booking-list small { display: block; color: #51677a; margin-top: 4px; }
+.booking-list button { width: auto; color: #803829; background: #fbefeb; }
+.booking-list button:hover:enabled { background: #f3dad3; }
+
+#target-label[hidden] { display: none; }
+.booking-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.booking-actions button:first-child, #cancel-booking { color: var(--ink); background: #e8eff4; }
+.booking-actions button:first-child:hover:enabled, #cancel-booking:hover:enabled { background: #d7e5ef; }
+#availability:not(:empty) { margin-bottom: 16px; }
+
+/* Узкие экраны */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  section { padding: 18px; }
+}
+@media (max-width: 560px) {
+  .wrap { width: 94%; }
+  .scroll table { min-width: 510px; }
+  .booking-list li { flex-direction: column; align-items: stretch; }
+  .booking-actions { justify-content: flex-start; }
+  main { padding-block: 24px; }
+  th, td { padding: 9px 5px; font-size: .8rem; }
+  td:first-child { min-width: 6em; }
+  td:nth-child(4) { font-size: .7rem; }
+}
